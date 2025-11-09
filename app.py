@@ -2,12 +2,23 @@ def leer_ventas():
     return [120.0, 50.5, 300.0, 89.9, 40.0]
 
 def validar_montos(montos):
-    """TODO: validar montos >= 0"""
-    return montos
+    return [m for m in montos if m >= 0]
+
 
 def generar_reporte(montos):
-    """TODO: total, cantidad, promedio, max, min"""
-    return {"total": 0, "cantidad": 0, "promedio": 0, "max": 0, "min": 0}
+    total = sum(montos)
+    cantidad = len(montos)
+    promedio = total / cantidad if cantidad > 0 else 0
+    maximo = max(montos) if montos else 0
+    minimo = min(montos) if montos else 0
+    return {
+        "total": total,
+        "cantidad": cantidad,
+        "promedio": promedio,
+        "max": maximo,
+        "min": minimo
+    }
+
 
 if __name__ == "__main__":
     ventas = leer_ventas()
